@@ -742,15 +742,24 @@ p{letter-spacing:.05px}
 .home-info h2{font-size:22px}
 .top-logo{object-fit:contain}
 .top-uni{
-  color:#9b540c;
+  color:#111111;
   font-weight:800;
-  background:#fff3e5;
-  border-left:3px solid var(--orange);
-  border-radius:2px;
-  padding:3px 9px;
+  background:transparent;
+  border-left:0;
+  border-radius:0;
+  padding:0;
+}
+.top-logo-wrap{gap:10px}
+.top-logo-main{height:40px;width:auto;max-width:110px}
+.top-logo-jubilee{height:40px;width:40px;max-width:40px}
+@media(max-width:800px){
+  .top-logo-main{height:34px;max-width:95px}
+  .top-logo-jubilee{height:34px;width:34px;max-width:34px}
 }
 @media(max-width:480px){
-  .top-uni{padding:2px 7px}
+  .top-logo-wrap{gap:7px}
+  .top-logo-main{height:29px;max-width:78px}
+  .top-logo-jubilee{height:29px;width:29px;max-width:29px}
 }
 
 /* Softer blue shades, stronger informational panels */
