@@ -733,3 +733,22 @@ footer .bottom{margin-top:16px;padding-top:12px}
   .map-embed{height:190px}
   .home-map-section .map-embed{height:170px}
 }
+
+/* Typography refinement and jubilee top-bar identity */
+body{font-family:"Aptos","Segoe UI",Arial,Helvetica,sans-serif;text-rendering:optimizeLegibility;font-feature-settings:"lnum" 1}
+h1,h2,h3{letter-spacing:-.012em}
+p{letter-spacing:.05px}
+.home-info{display:grid;gap:12px}
+.home-info h2{font-size:22px}
+.top-logo{object-fit:contain}
+.top-uni{
+  color:#9b540c;
+  font-weight:800;
+  background:#fff3e5;
+  border-left:3px solid var(--orange);
+  border-radius:2px;
+  padding:3px 9px;
+}
+@media(max-width:480px){
+  .top-uni{padding:2px 7px}
+}
