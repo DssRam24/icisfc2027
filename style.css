@@ -775,10 +775,12 @@ p{letter-spacing:.05px}
 }
 .refbar{background:#edf6f9;border-bottom-color:#bcd9e5}
 .hero-photo .hero-overlay{background:rgba(18,55,71,.68)}
-.home-info .panel{border-left:3px solid var(--sky-mid)}
-.home-info .panel:nth-child(2){border-left-color:var(--orange)}
-.home-info .kicker{font-weight:800}
-.home-info h2{font-size:23px;font-weight:700;color:#14384b}
+.home-info{display:grid;gap:0}
+.info-block{padding:18px 0;border-top:1px solid var(--line)}
+.info-block:first-child{padding-top:0;border-top:0}
+.info-block .kicker{font-weight:800}
+.info-block h2{margin:0 0 8px;font-size:23px;font-weight:700;color:#14384b}
+.info-block p{max-width:72ch;margin:0;color:#52697b}
 .about-university-panel .venue-map-head{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .about-university-panel .venue-map-head h2{font-size:20px}
 .about-university-panel .map-embed{height:190px}
@@ -786,4 +788,20 @@ p{letter-spacing:.05px}
 .map-caption{color:#4a6c7e}
 @media(max-width:640px){
   .about-university-panel .map-embed{height:175px}
+}
+
+/* Brief questions section at the end of the home page */
+.questions{border-top:1px solid var(--line);background:var(--sky-soft)}
+.questions .wrap{padding:22px 0 26px}
+.questions-inner{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:12px 36px;
+  align-items:center;
+}
+.questions h2{margin:0;font-size:clamp(21px,2.6vw,28px);font-weight:700;color:#17384b}
+.questions p{margin:0;color:#52697b}
+.questions a{font-weight:700;color:var(--cyan-dark)}
+@media(max-width:800px){
+  .questions-inner{grid-template-columns:1fr;gap:8px}
 }
