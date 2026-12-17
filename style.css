@@ -743,7 +743,8 @@ p{letter-spacing:.05px}
 .top-logo{object-fit:contain}
 .top-uni{
   color:#111111;
-  font-weight:800;
+  font-size:13px;
+  font-weight:600;
   background:transparent;
   border-left:0;
   border-radius:0;
@@ -753,11 +754,13 @@ p{letter-spacing:.05px}
 .top-logo-main{height:40px;width:auto;max-width:110px}
 .top-logo-jubilee{height:40px;width:40px;max-width:40px}
 @media(max-width:800px){
+  .top-uni{font-size:12px}
   .top-logo-main{height:34px;max-width:95px}
   .top-logo-jubilee{height:34px;width:34px;max-width:34px}
 }
 @media(max-width:480px){
   .top-logo-wrap{gap:7px}
+  .top-uni{font-size:11px}
   .top-logo-main{height:29px;max-width:78px}
   .top-logo-jubilee{height:29px;width:29px;max-width:29px}
 }
