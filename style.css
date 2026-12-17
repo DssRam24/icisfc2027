@@ -752,3 +752,26 @@ p{letter-spacing:.05px}
 @media(max-width:480px){
   .top-uni{padding:2px 7px}
 }
+
+/* Softer blue shades, stronger informational panels */
+:root{
+  --sky-soft:#f2f8fb;
+  --sky:#d4eaf3;
+  --sky-mid:#a7d5e5;
+  --cyan:#2a8ba6;
+  --cyan-dark:#176c85;
+}
+.refbar{background:#edf6f9;border-bottom-color:#bcd9e5}
+.hero-photo .hero-overlay{background:rgba(18,55,71,.68)}
+.home-info .panel{border-left:3px solid var(--sky-mid)}
+.home-info .panel:nth-child(2){border-left-color:var(--orange)}
+.home-info .kicker{font-weight:800}
+.home-info h2{font-size:23px;font-weight:700;color:#14384b}
+.about-university-panel .venue-map-head{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.about-university-panel .venue-map-head h2{font-size:20px}
+.about-university-panel .map-embed{height:190px}
+.map-block{border-color:#cfe3ea;background:#f8fcfe}
+.map-caption{color:#4a6c7e}
+@media(max-width:640px){
+  .about-university-panel .map-embed{height:175px}
+}
