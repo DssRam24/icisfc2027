@@ -104,17 +104,8 @@ p{margin:10px 0}
   white-space:nowrap;
 }
 .top-right{display:flex;align-items:center;gap:10px}
-.top-ieee{
-  display:inline-block;
-  padding:9px 15px;
-  border:1px solid var(--cyan-dark);
-  border-radius:3px;
-  color:#0b627d;
-  font-size:13px;
-  font-weight:700;
-  background:#fff;
-}
-.top-ieee:hover{background:var(--cyan-dark);border-color:var(--cyan-dark);color:#fff;text-decoration:none}
+.top-ieee-link{display:inline-flex;align-items:center;line-height:0}
+.top-ieee-logo{display:block;height:42px;width:auto;max-width:150px}
 
 /* Navigation */
 .nav{
@@ -172,7 +163,7 @@ p{margin:10px 0}
 .hero-photo .hero-photo-bg{
   position:absolute;
   inset:0;
-  background:url("VRSEC_-_V.R._Siddhartha_Engineering_College_-_Administrtive_office.JPG") center/cover no-repeat;
+  background:url("background.png") center/cover no-repeat;
   filter:saturate(.78);
 }
 .hero-photo .hero-overlay{position:absolute;inset:0;background:rgba(18,55,71,.74)}
@@ -196,8 +187,8 @@ p{margin:10px 0}
 .acronym{
   margin:10px 0 12px;
   color:var(--cyan-dark);
-  font-size:clamp(32px,4.8vw,54px);
-  font-weight:700;
+  font-size:clamp(38px,5.6vw,64px);
+  font-weight:800;
   line-height:1.05;
 }
 .acronym span{color:var(--orange)}
@@ -244,12 +235,12 @@ p{margin:10px 0}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .button{
   display:inline-block;
-  padding:11px 20px;
+  padding:9px 16px;
   border:1px solid var(--orange);
   border-radius:3px;
   background:var(--orange);
   color:#fff;
-  font-size:14px;
+  font-size:13px;
   font-weight:700;
 }
 .button:hover{background:#cf6c1b;border-color:#cf6c1b;color:#fff;text-decoration:none}
@@ -321,7 +312,7 @@ p{margin:10px 0}
   letter-spacing:1.6px;
   text-transform:uppercase;
 }
-.main-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;margin-bottom:24px}
+.main-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:24px;margin-bottom:24px;align-items:start}
 
 .panel{
   margin-bottom:20px;
@@ -732,6 +723,7 @@ footer .bottom{margin-top:16px;padding-top:12px}
   .pagehead h1{font-size:28px}
   .map-embed{height:190px}
   .home-map-section .map-embed{height:170px}
+  .hero-highlights .highlight+.highlight{padding-left:0;border-left:0}
 }
 
 /* Typography refinement and jubilee top-bar identity */
@@ -804,4 +796,152 @@ p{letter-spacing:.05px}
 .questions a{font-weight:700;color:var(--cyan-dark)}
 @media(max-width:800px){
   .questions-inner{grid-template-columns:1fr;gap:8px}
+}
+
+/* Clearer visual hierarchy for conference facts */
+.hero-highlights{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 18px;
+  max-width:none;
+  margin:16px 0 10px;
+}
+.hero-highlights .highlight{
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  padding:0;
+  border:0;
+  border-left:0;
+  border-radius:0;
+  background:transparent;
+}
+.hero-highlights .highlight+.highlight{
+  padding-left:18px;
+  border-left:1px solid rgba(191,227,239,.35);
+}
+.hl-label{font-size:11px;letter-spacing:.8px;color:#d7f1f8}
+.hero-highlights .highlight strong{font-size:15px;font-variant-numeric:tabular-nums}
+.mode-note{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  max-width:760px;
+  margin:0 0 10px;
+  padding:9px 12px;
+  border-left:3px solid #ffd3a6;
+  background:rgba(255,255,255,.08);
+  font-size:13px;
+}
+.mode-note::before{
+  content:"";
+  width:7px;
+  height:7px;
+  margin-top:7px;
+  border-radius:50%;
+  background:#ffd3a6;
+  flex:none;
+}
+.hero-ieee span{color:#d7f1f8;letter-spacing:.6px}
+
+/* Readable date cards and location cues */
+.home-date{max-width:340px}
+.home-date .date-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 6px}
+.date-day{
+  padding:10px 6px;
+  border:1px solid var(--line);
+  border-top:2px solid var(--cyan);
+  border-radius:2px;
+  background:#fff;
+  text-align:center;
+}
+.date-day strong{
+  display:block;
+  color:var(--cyan-dark);
+  font-size:30px;
+  font-weight:700;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.date-day span{display:block;margin-top:4px;color:#5a7082;font-size:11px;font-weight:600;letter-spacing:.2px}
+.home-date h3{margin:8px 0 4px;font-size:20px}
+.date-venue{display:flex;align-items:flex-start;gap:7px;font-weight:600;color:#3f5a6d}
+.date-venue::before,
+.map-caption span::before{
+  content:"";
+  width:8px;
+  height:8px;
+  margin-top:6px;
+  border-radius:50%;
+  background:var(--orange);
+  flex:none;
+}
+.map-caption span{display:inline-flex;align-items:flex-start;gap:7px}
+.info-block .kicker{display:flex;align-items:center;gap:8px}
+.info-block .kicker::before{content:"";width:14px;height:2px;background:var(--orange);flex:none}
+.questions a{border-bottom:1px solid currentColor}
+@media(max-width:720px){
+  .hero-highlights{gap:8px 14px}
+  .hero-highlights .highlight+.highlight{padding-left:14px}
+}
+@media(max-width:480px){
+  .date-day strong{font-size:30px}
+}
+
+/* Reference-style top bar: moderate sizes, no dividers, one row */
+.refbar{border-bottom:0}
+.refbar-inner{overflow-x:auto}
+.refbar-links{flex-wrap:nowrap}
+.refbar-links a,
+.refbar-links a:last-child{border-right:0}
+.top{border-top:0;border-bottom:0}
+.top .wrap{
+  min-height:68px;
+  padding:10px 0;
+  gap:16px;
+  flex-wrap:nowrap;
+  overflow:visible;
+}
+.top-brand{gap:14px;flex-wrap:nowrap;flex:0 0 auto;min-width:0}
+.top-right{flex:0 0 auto}
+.top-sep{display:none}
+.top-conf{font-size:23px;font-weight:700;white-space:nowrap}
+.top-logo-wrap{gap:10px;flex:0 0 auto}
+.top-logo-main{height:48px;max-width:132px}
+.top-logo-jubilee{height:48px;width:48px;max-width:48px}
+.top-uni{font-size:15px;font-weight:700;color:#17384b;max-width:none;white-space:nowrap}
+.nav{border-bottom:0;box-shadow:none}
+.nav .wrap{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+.nav a{border:0;padding:14px 11px 13px;font-size:13px;font-weight:700;white-space:nowrap}
+.nav a:first-child{border-left:0}
+.nav a:hover,
+.nav a.active,
+.nav a[aria-current="page"]{border-bottom:0;background:var(--sky-soft)}
+.nav a.active,
+.nav a[aria-current="page"]{background:#e7f5fa;color:var(--cyan-dark);font-weight:700}
+.hero-actions{flex-wrap:nowrap;flex-direction:row}
+.hero-actions{gap:8px}
+.hero-actions .button{width:auto;flex:0 0 auto;min-width:0;white-space:nowrap;padding:9px 14px;font-size:13px}
+@media(max-width:800px){
+  .top .wrap{min-height:64px;padding:8px 0}
+  .top-conf{font-size:20px}
+  .top-logo-main{height:42px;max-width:112px}
+  .top-logo-jubilee{height:42px;width:42px;max-width:42px}
+  .top-uni{font-size:13px}
+  .nav a{padding:11px 9px;font-size:12px}
+}
+@media(max-width:640px){
+  .top .wrap{flex-wrap:wrap;justify-content:space-between}
+  .top-brand,.top-right{width:100%}
+  .top-brand{flex-wrap:wrap}
+}
+@media(max-width:480px){
+  .top .wrap{gap:12px}
+  .top-brand{gap:10px}
+  .top-conf{font-size:18px}
+  .top-logo-wrap{gap:7px}
+  .top-logo-main{height:36px;max-width:92px}
+  .top-logo-jubilee{height:36px;width:36px;max-width:36px}
+  .top-uni{font-size:12px}
+  .hero-actions .button{font-size:12px;padding:9px 8px}
 }
