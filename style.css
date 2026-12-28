@@ -1,0 +1,1886 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap');
+
+/* ==========================================================================
+   ICISFC 2027 — Formal Academic Conference Stylesheet
+   Light, cool sky-blue and white theme. Pure CSS only — zero HTML changes.
+   ========================================================================== */
+
+/* 1. Design Tokens */
+:root {
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+
+  /* Cool formal institutional palette — slightly deeper sky-blue tones */
+  --blue: #085886;
+  --blue-dark: #064063;
+  --blue-soft: #d4e8f4;
+  --sky: #c7e0f0;
+  --sky-light: #e5f0f7;
+  --sky-border: #a6c8de;
+
+  --paper: #ffffff;
+  --surface: #edf4f9;
+  --line: #c2d7e6;
+  --line-strong: #a0c0d6;
+
+  --ink: #12293c;
+  --ink-soft: #2f4659;
+  --muted: #4b6376;
+
+  --max: 1180px;
+  --radius: 4px;
+  --radius-md: 6px;
+}
+
+/* 2. Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--sky);
+  scroll-behavior: smooth;
+  scroll-padding-top: 68px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1 0 auto;
+  background: var(--surface);
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.24;
+}
+
+p {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul, ol {
+  margin: 12px 0;
+  padding-left: 22px;
+}
+
+li {
+  margin: 6px 0;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+ul > li::marker,
+ol > li::marker {
+  color: var(--blue);
+}
+
+.wrap {
+  width: min(92%, var(--max));
+  max-width: var(--max);
+  margin-inline: auto;
+}
+
+/* 3. Institutional Top Bar (.top)
+   Pure white background keeps all four logos seamless with zero edge box. */
+.top {
+  position: relative;
+  z-index: 30;
+  background: var(--paper);
+  border-top: 3px solid var(--blue);
+  border-bottom: 1px solid var(--line);
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 96%;
+  max-width: none;
+  min-height: 74px;
+  padding: 10px 0;
+}
+
+.top-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.top-ieee-link {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.top-ieee-link:hover {
+  opacity: 0.86;
+  text-decoration: none;
+}
+
+.top-ieee-left .top-ieee-logo {
+  display: block;
+  height: 76px;
+  width: auto;
+  max-width: 240px;
+  margin: -14px -15px -14px -16px;
+  clip-path: inset(18% 6% 18% 6%);
+  object-fit: contain;
+}
+
+.top-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding-left: 16px;
+  border-left: 1px solid var(--sky-border);
+}
+
+.top-logo {
+  display: block;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.top-logo-jubilee {
+  height: 50px;
+  width: 50px;
+  max-width: 50px;
+}
+
+.top-logo-main {
+  height: 48px;
+  width: auto;
+  max-width: 56px;
+}
+
+.top-uni {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.top-right .top-ieee-logo {
+  display: block;
+  height: 32px;
+  width: auto;
+  max-width: 120px;
+  filter: none;
+}
+
+/* 4. Primary Navigation Bar (.nav) — Light Cool Sky Blue */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--sky);
+  border-bottom: 1px solid var(--sky-border);
+}
+
+.nav .wrap {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+}
+
+.nav > .wrap > a.home-link,
+.nav > .wrap > a.nav-direct,
+.menu-group > summary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 17px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: none;
+}
+
+.menu-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav > .wrap > a.home-link:hover,
+.nav > .wrap > a.nav-direct:hover,
+.menu-group > summary:hover,
+.menu-group[open] > summary {
+  color: var(--blue-dark);
+  background: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+}
+
+.nav > .wrap > a.home-link.active,
+.nav > .wrap > a.nav-direct.active,
+.menu-group.is-active > summary {
+  color: var(--blue-dark);
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 -3px 0 var(--blue);
+}
+
+.menu-group {
+  position: relative;
+}
+
+.menu-group .caret {
+  font-size: 9px;
+  color: var(--blue);
+  transition: transform 0.15s ease;
+}
+
+.menu-group[open] .caret {
+  transform: rotate(180deg);
+}
+
+.menu-drop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 236px;
+  z-index: 60;
+  padding: 6px 0;
+  background: var(--paper);
+  border: 1px solid var(--sky-border);
+  border-top: 2px solid var(--blue);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 8px 20px rgba(24, 52, 74, 0.1);
+}
+
+.nav .menu-drop a {
+  display: block;
+  padding: 9px 18px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav .menu-drop a:hover,
+.nav .menu-drop a:focus-visible {
+  background: var(--sky-light);
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.nav .menu-drop a.active,
+.nav .menu-drop a[aria-current="page"] {
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  font-weight: 600;
+}
+
+/* 5. Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius);
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.button.secondary {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.button.secondary:hover {
+  background: var(--blue-soft);
+  border-color: var(--blue-dark);
+  color: var(--blue-dark);
+}
+
+.text-link {
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(8, 88, 134, 0.32);
+}
+
+.text-link:hover {
+  color: var(--blue-dark);
+  border-bottom-color: var(--blue-dark);
+  text-decoration: none;
+}
+
+/* 6. Home Hero (.hero)
+   Soft white / sky-blue translucent wash over the campus photograph. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--sky-light);
+  text-align: center;
+}
+
+.hero-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(380px, calc(100vh - var(--first-screen-offset, 198px)), 720px);
+  min-height: clamp(380px, calc(100dvh - var(--first-screen-offset, 198px)), 720px);
+}
+
+.hero-photo .hero-photo-bg {
+  position: absolute;
+  inset: 0;
+  background: url("background.png") center 44% / cover no-repeat;
+  filter: saturate(0.88);
+}
+
+.hero-photo .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 84% 80% at 50% 50%, rgba(240, 248, 253, 0.84) 0%, rgba(208, 230, 245, 0.76) 60%, rgba(182, 214, 236, 0.70) 100%);
+}
+
+.hero .wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 0 44px;
+}
+
+.hero h1 {
+  max-width: 860px;
+  margin: 0 auto 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3vw, 37px);
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero .acronym {
+  margin: 0 auto 24px;
+  font-family: var(--font-serif);
+  font-size: clamp(48px, 7.6vw, 86px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.025em;
+  color: var(--blue);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hero-actions .button {
+  min-width: 186px;
+  min-height: 45px;
+  padding: 0 24px;
+  font-size: 14px;
+}
+
+/* 7. Conference Facts Bar (.ledger) — Clean Sky-Blue Strip */
+.ledger {
+  position: relative;
+  z-index: 5;
+  background: var(--sky);
+  border-top: 1px solid var(--sky-border);
+  border-bottom: 1px solid var(--sky-border);
+  color: var(--ink);
+}
+
+.ledger-inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  padding: 17px 0;
+}
+
+.ledger-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: 0 50px;
+  min-width: 0;
+}
+
+.ledger-item + .ledger-item {
+  border-left: 1px solid var(--line-strong);
+}
+
+.ledger-label {
+  color: var(--blue);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ledger-value {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 8. Home Page Sections */
+main > .wrap.section {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 56px max(4%, calc((100% - var(--max)) / 2)) 50px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.home-info {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.info-block {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--blue);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.info-block h2 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 2.8vw, 32px);
+  color: var(--ink);
+}
+
+.info-block p {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 66ch;
+  margin: 0 auto;
+}
+
+/* Technical Co-sponsorship & Publication */
+.home-sponsor {
+  padding: 42px 0;
+  background: var(--sky-light);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.sponsor-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.sponsor-label {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.sponsor-cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 18px;
+  width: 100%;
+  max-width: 680px;
+}
+
+.sponsor-card {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--blue);
+  border-radius: var(--radius);
+  background: var(--paper);
+  text-decoration: none;
+}
+
+.sponsor-card:hover {
+  border-color: var(--sky-border);
+  border-top-color: var(--blue-dark);
+  background: #fafdff;
+  text-decoration: none;
+}
+
+.sponsor-name {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.sponsor-note {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Home Venue Map */
+.home-map-section {
+  padding: 48px 0 46px;
+  background: var(--paper);
+}
+
+.home-map-section .map-heading {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+}
+
+.home-map-section .map-block {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.home-map-section .map-embed {
+  height: 290px;
+}
+
+/* Home Questions Section */
+.questions {
+  background: var(--sky-light);
+  border-top: 1px solid var(--line);
+  padding: 36px 0;
+}
+
+.questions-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 12px 40px;
+  align-items: center;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.questions h2 {
+  font-size: clamp(21px, 2.2vw, 26px);
+  color: var(--ink);
+}
+
+.questions p {
+  font-size: 15.5px;
+  color: var(--ink-soft);
+}
+
+.questions a {
+  font-weight: 600;
+  color: var(--blue);
+  border-bottom: 1px solid rgba(8, 88, 134, 0.36);
+}
+
+.questions a:hover {
+  color: var(--blue-dark);
+  text-decoration: none;
+}
+
+/* 9. Inner Page Header (.pagehead) — Light Cool Sky Band */
+.pagehead {
+  padding: 38px 0 34px;
+  background: var(--blue-soft);
+  border-bottom: 1px solid var(--sky-border);
+  color: var(--ink);
+}
+
+.pagehead .wrap {
+  padding-left: 18px;
+  border-left: 4px solid var(--blue);
+}
+
+.pagehead .eyebrow {
+  margin-bottom: 6px;
+  color: var(--blue);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pagehead h1 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 600;
+  line-height: 1.18;
+}
+
+.pagehead p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+}
+
+/* 10. Inner Page Layout & Panels */
+.page {
+  padding: 36px 0 56px;
+  min-height: 50vh;
+}
+
+.page > h2 {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 2.6vw, 30px);
+  color: var(--ink);
+}
+
+.panel {
+  margin-bottom: 20px;
+  padding: 28px 32px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--blue);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+
+.panel:last-child {
+  margin-bottom: 0;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: clamp(21px, 2.2vw, 25px);
+  color: var(--ink);
+}
+
+.panel h3 {
+  margin: 12px 0 6px;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.panel p {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+.status {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--sky-border);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--sky-light);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* 11. Conference Track Cards (Call for Papers) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--blue);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.card:hover {
+  border-color: var(--sky-border);
+  border-top-color: var(--blue-dark);
+}
+
+.card .num {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.card ul {
+  margin: 2px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.card p + ul {
+  margin-top: 6px;
+}
+
+.card li {
+  margin: 5px 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+
+.card li::marker {
+  color: var(--blue);
+}
+
+/* 12. Tables */
+.tablewrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  margin: 16px 0 6px;
+  border-collapse: collapse;
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+th, td {
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--blue-soft);
+  border-top: 1px solid var(--sky-border);
+  border-bottom: 2px solid var(--blue);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+tbody tr:nth-child(even) {
+  background: #f0f6fa;
+}
+
+tbody tr:hover {
+  background: var(--sky-light);
+}
+
+tbody td strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 13. Dates & Publications */
+.calendar-date {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 14px 0 20px;
+  padding: 20px 24px;
+  border: 1px solid var(--sky-border);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius);
+  background: var(--sky-light);
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.date-number {
+  flex: 0 0 auto;
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 3.8vw, 44px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+  padding-right: 24px;
+  border-right: 1px solid var(--sky-border);
+}
+
+.calendar-date strong {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.publication-label {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--blue);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ieee-title {
+  margin: 2px 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3.4vw, 38px);
+  font-weight: 600;
+  color: var(--blue);
+}
+
+/* 14. Organizing Committee (Clean Formal Directory) */
+.committee-page {
+  max-width: 960px;
+}
+
+.committee-page .committee-intro {
+  margin: 0 0 24px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--sky-border);
+}
+
+.committee-page .committee-intro h2 {
+  margin: 0 0 4px;
+  font-size: clamp(26px, 3vw, 34px);
+  color: var(--ink);
+}
+
+.committee-page .committee-intro p {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.committee-page .panel {
+  margin: 0 0 22px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--blue);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.committee-page .panel:last-child {
+  margin-bottom: 0;
+}
+
+.committee-page .panel h2 {
+  margin: 0 0 10px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.committee-page .leadership-grid,
+.committee-page .leadership-three {
+  display: block;
+}
+
+.committee-page .leadership-card .avatar {
+  display: none;
+}
+
+.committee-page .leadership-card {
+  display: block;
+  margin: 0;
+  padding: 11px 8px;
+  border: 0;
+  border-bottom: 1px solid #dde8f0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.committee-page .leadership-card:hover {
+  background: var(--sky-light);
+}
+
+.committee-page .leadership-card:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.committee-page .leadership-card .num {
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--blue-soft);
+  border: 1px solid var(--sky-border);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue-dark);
+}
+
+.committee-page .leadership-card h3 {
+  display: block;
+  margin: 0 0 2px;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.committee-page .leadership-card p {
+  display: block;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* 15. Registration Page (.fee-page) */
+.fee-page .fee-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 24px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+
+.fee-page .fee-intro h2 {
+  margin: 2px 0 6px;
+  font-size: clamp(23px, 2.6vw, 30px);
+  color: var(--ink);
+}
+
+.fee-page .fee-intro p {
+  max-width: 680px;
+  font-size: 15.5px;
+  color: var(--ink-soft);
+}
+
+.fee-page .fee-saving {
+  flex: 0 0 auto;
+  min-width: 184px;
+  padding: 16px 22px;
+  border: 1px solid var(--sky-border);
+  border-radius: var(--radius);
+  background: var(--sky-light);
+  text-align: center;
+}
+
+.fee-page .fee-saving strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--blue);
+}
+
+.fee-page .fee-saving span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fee-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.fee-panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--blue);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.fee-panel-head {
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 24px;
+  background: var(--sky-light);
+  border-bottom: 1px solid var(--line);
+}
+
+.fee-tag {
+  margin-bottom: 4px;
+  color: var(--blue);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fee-panel-head h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fee-panel-head p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.fee-body {
+  padding: 22px 24px 18px;
+}
+
+.fee-body h4 {
+  margin: 6px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fee-body h4 span {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.fee-table table {
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+
+.fee-table:last-child table {
+  margin-bottom: 4px;
+}
+
+.fee-table th,
+.fee-table td {
+  padding: 11px 11px;
+  vertical-align: middle;
+}
+
+.fee-table thead th {
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fee-table thead th:first-child {
+  text-align: left;
+}
+
+.fee-table tbody th {
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.fee-table td {
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.fee-table td.member-rate {
+  color: var(--blue);
+  font-weight: 700;
+  background: #e5f0f7;
+}
+
+.fee-tax {
+  margin: 16px 0 24px;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.fee-rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 32px;
+  margin-top: 6px;
+}
+
+.fee-rule-grid h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fee-rule-grid p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.fee-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 16. Help & Contact Person Cards */
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.person {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--blue);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--sky-border);
+  border-radius: var(--radius);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person .num {
+  display: inline-block;
+  margin-bottom: 3px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.person h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.person p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.person-contact {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.person-contact > div {
+  margin: 2px 0;
+}
+
+/* 17. Maps */
+.map-block {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.map-embed {
+  height: 250px;
+  background: var(--sky-light);
+}
+
+.map-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.map-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.map-caption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.map-caption span::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex: none;
+}
+
+/* 18. Footer — Light Cool Sky Blue (Formal & Airy) */
+footer {
+  flex: 0 0 auto;
+  padding: 40px 0 24px;
+  border-top: 2px solid var(--blue);
+  background: var(--sky);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.footgrid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 1fr;
+  gap: 28px 36px;
+}
+
+footer h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+footer p {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+footer a {
+  display: inline-block;
+  padding: 2px 0;
+  color: var(--blue-dark);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footgrid div > a {
+  display: table;
+  margin-bottom: 2px;
+}
+
+footer .bottom {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* 19. Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ledger-item {
+    padding: 0 34px;
+  }
+}
+
+@media (max-width: 960px) {
+  .top-uni {
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .top-ieee-left .top-ieee-logo {
+    height: 62px;
+    max-width: 190px;
+    margin: -11px -12px -11px -13px;
+  }
+
+  .top-logo-jubilee {
+    height: 44px;
+    width: 44px;
+  }
+
+  .top-logo-main {
+    height: 42px;
+  }
+
+  .fee-grid,
+  .fee-rule-grid,
+  .two,
+  .questions-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .fee-panel-head {
+    min-height: 0;
+  }
+
+  .fee-page .fee-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fee-page .fee-saving {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .fee-page .fee-saving span {
+    margin-top: 0;
+  }
+
+  .footgrid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 800px) {
+  .top .wrap {
+    min-height: 66px;
+    padding: 9px 0;
+    gap: 12px;
+  }
+
+  .top-brand {
+    gap: 12px;
+  }
+
+  .top-logo-wrap {
+    gap: 10px;
+    padding-left: 12px;
+  }
+
+  .top-uni {
+    font-size: 13px;
+  }
+
+  .top-right .top-ieee-logo {
+    height: 25px;
+    max-width: 96px;
+  }
+
+  .nav > .wrap > a.home-link,
+  .nav > .wrap > a.nav-direct,
+  .menu-group > summary {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .hero .wrap {
+    padding: 40px 0 36px;
+  }
+
+  .ledger-item {
+    padding: 0 22px;
+  }
+
+  .ledger-value {
+    font-size: 18px;
+  }
+
+  main > .wrap.section {
+    padding: 44px 5% 40px;
+  }
+
+  .page {
+    padding: 28px 0 44px;
+  }
+
+  .panel {
+    padding: 22px 20px;
+  }
+
+  .footgrid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    width: 92%;
+  }
+
+  .top .wrap {
+    width: 92%;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .top-brand {
+    flex: 1 1 auto;
+    gap: 10px;
+  }
+
+  .top-ieee-left .top-ieee-logo {
+    height: 50px;
+    max-width: 150px;
+    margin: -9px -9px -9px -10px;
+  }
+
+  .top-logo-wrap {
+    gap: 8px;
+    padding-left: 10px;
+  }
+
+  .top-logo-jubilee {
+    height: 38px;
+    width: 38px;
+  }
+
+  .top-logo-main {
+    height: 36px;
+  }
+
+  .top-uni {
+    font-size: 11.5px;
+    line-height: 1.2;
+    max-width: 145px;
+  }
+
+  .top-right {
+    width: auto;
+  }
+
+  .top-right .top-ieee-logo {
+    height: 22px;
+    max-width: 84px;
+  }
+
+  .nav .wrap {
+    gap: 0;
+  }
+
+  .nav > .wrap > a.home-link,
+  .nav > .wrap > a.nav-direct,
+  .menu-group > summary {
+    padding: 9px 8px;
+    font-size: 11.5px;
+  }
+
+  .menu-group {
+    position: static;
+  }
+
+  .nav .menu-drop {
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .nav .menu-drop a {
+    padding: 11px 16px;
+    font-size: 14px;
+  }
+
+  .hero-photo {
+    min-height: clamp(380px, calc(100svh - var(--first-screen-offset, 186px)), 620px);
+  }
+
+  .hero .wrap {
+    padding: 32px 0 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(20px, 5.2vw, 25px);
+  }
+
+  .hero .acronym {
+    font-size: clamp(42px, 11.5vw, 56px);
+    margin-bottom: 18px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero-actions .button {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
+
+  .ledger-inner {
+    padding: 13px 0;
+    justify-content: center;
+  }
+
+  .ledger-item {
+    flex: 0 1 auto;
+    padding: 0 12px;
+  }
+
+  .ledger-label {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .ledger-value {
+    font-size: 13px;
+  }
+
+  .pagehead {
+    padding: 28px 0 24px;
+  }
+
+  .pagehead .wrap {
+    padding-left: 14px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-date {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .date-number {
+    padding-right: 0;
+    padding-bottom: 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--sky-border);
+    width: 100%;
+  }
+
+  .home-map-section .map-embed,
+  .map-embed {
+    height: 220px;
+  }
+
+  .map-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .committee-page .panel {
+    padding: 18px 16px;
+  }
+
+  .fee-page .fee-intro {
+    padding: 18px 16px;
+  }
+
+  .fee-panel-head,
+  .fee-body {
+    padding: 16px 14px;
+  }
+
+  .fee-table th,
+  .fee-table td {
+    padding: 9px 7px;
+    font-size: 12.5px;
+  }
+
+  .fee-table thead th {
+    font-size: 10.5px;
+  }
+
+  .fee-table tbody th {
+    font-size: 12.5px;
+  }
+
+  th, td {
+    padding: 10px 9px;
+    font-size: 13px;
+  }
+
+  .person {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .avatar {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  footer {
+    padding: 30px 0 20px;
+  }
+
+  .footgrid div > a {
+    display: inline-block;
+    margin-right: 14px;
+  }
+}
+
+@media (max-width: 460px) {
+  .top-ieee-left .top-ieee-logo {
+    height: 46px;
+    max-width: 140px;
+    margin: -8px -8px -8px -9px;
+  }
+
+  .top-logo-wrap {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .top-right {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 2px;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .ledger-item {
+    padding: 0 9px;
+  }
+
+  .ledger-value {
+    font-size: 12px;
+  }
+}
